@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menthorium - Find a Mentor to Fast-Track Your Career</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --brand-teal: #14b8a6;
+            --brand-emerald: #10b981;
+            --brand-amber: #f59e0b;
+            --brand-amber-2: #fbbf24;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { font-family: 'Inter', sans-serif; }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-emerald) 45%, var(--brand-amber) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cinematic hero background */
+        .hero-gradient {
+            position: relative;
+            background: radial-gradient(ellipse at top, rgba(20, 184, 166, 0.22) 0%, rgba(3, 7, 18, 1) 58%, rgba(3, 7, 18, 1) 100%);
+            overflow: hidden;
+        }
+
+        .hero-aurora {
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.30), transparent 50%),
+                radial-gradient(circle at 75% 30%, rgba(245, 158, 11, 0.18), transparent 55%),
+                radial-gradient(circle at 55% 80%, rgba(16, 185, 129, 0.25), transparent 55%),
+                radial-gradient(circle at 15% 75%, rgba(251, 191, 36, 0.12), transparent 55%);
+            filter: blur(40px);
+            opacity: 0.9;
+            animation: auroraShift 14s ease-in-out infinite;
+            transform: translateZ(0);
+        }
+
+        @keyframes auroraShift {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1.02); }
+            50% { transform: translate3d(4%, -3%, 0) scale(1.06); }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 44px 44px;
+            opacity: 0.08;
+            mask-image: radial-gradient(circle at 50% 15%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 35%, rgba(0,0,0,0) 68%);
+            animation: gridDrift 18s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: 44px 44px, 44px 44px; }
+        }
+
+        /* Hover + tilt */
+        .card-hover {
+            transition: box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+        }
+
+        .card-hover:hover {
+            box-shadow: 0 24px 70px rgba(20, 184, 166, 0.12);
+            border-color: rgba(20, 184, 166, 0.55);
+        }
+
+        .tilt {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .mentor-avatar {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .mentor-avatar-lg {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .response-badge {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .modal-overlay { backdrop-filter: blur(8px); }
+
+        .category-card { transition: all 0.2s ease; }
+
+        .category-card:hover {
+            background: rgba(20, 184, 166, 0.08);
+            border-color: rgba(20, 184, 166, 0.55);
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.10) 0%, rgba(245, 158, 11, 0.08) 100%);
+        }
+
+        .floating-element { animation: float 6s ease-in-out infinite; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .review-stars { color: #fbbf24; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+        .tab-active {
+            border-bottom: 2px solid var(--brand-teal);
+            color: var(--brand-teal);
+        }
+
+        .skill-tag {
+            background: rgba(20, 184, 166, 0.14);
+            color: #99f6e4;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .popup-overlay {
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .popup-content { animation: slideUp 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .coin-shine { position: relative; overflow: hidden; }
+
+        .coin-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        .role-card { transition: all 0.2s ease; }
+        .role-card:hover { border-color: rgba(20, 184, 166, 0.85) !important; }
+
+        input[type="checkbox"]:checked {
+            background-color: var(--brand-teal);
+            border-color: var(--brand-teal);
+        }
+
+        input:focus, select:focus, button:focus { outline: none; }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .success-bounce { animation: bounceIn 0.6s ease; }
+
+        /* AOS tweak: keep it subtle on dark */
+        [data-aos] { will-change: transform, opacity; }
+
+        /* Mouse Spotlight */
+        .spotlight {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(20, 184, 166, 0.15), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        body:hover .spotlight { opacity: 1; }
+
+        /* Infinite logo scroll */
+        @keyframes infinite-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        .animate-infinite-scroll {
+            animation: infinite-scroll 25s linear infinite;
+        }
+
+        /* Make sure main content stays above spotlight */
+        nav, section, footer {
+            position: relative;
+            z-index: 2;
+        }
+        /* Modals already have high z-index via Tailwind; keep their fixed positioning intact. */
+
+        /* Typewriter caret */
+        #typewriter-text::after {
+            content: '▍';
+            margin-left: 4px;
+            -webkit-text-fill-color: rgba(251, 191, 36, 0.95);
+            color: rgba(251, 191, 36, 0.95);
+            animation: caretBlink 1s steps(1, end) infinite;
+        }
+        @keyframes caretBlink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Moving Border Animation (Neon) */
+        .neon-border {
+            position: relative;
+            border-radius: 1rem; /* rounded-2xl */
+            overflow: hidden;
+            padding: 2px; /* border thickness */
+        }
+        .neon-border::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--brand-teal));
+            animation: neonRotate 4s linear infinite;
+        }
+        .neon-border::after {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            background: #1f2937; /* bg-gray-800 */
+            border-radius: 0.9rem;
+            z-index: 0;
+        }
+        .neon-content {
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes neonRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Custom Cursor (desktop only) */
+        @media (min-width: 768px) {
+            body { cursor: none; }
+        }
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(20, 184, 166, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+            mix-blend-mode: difference;
+        }
+        .custom-cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 4px;
+            background-color: var(--brand-teal);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-hover {
+            width: 52px;
+            height: 52px;
+            background-color: rgba(20, 184, 166, 0.12);
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100">
+    <div class="spotlight" id="spotlight"></div>
+    <!-- Navigation -->
+    <nav class="bg-gray-950/90 backdrop-blur-md fixed w-full z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-8">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-gradient-to-br from-teal-500 to-amber-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white font-display">Menthorium</span>
+                    </a>
+                    <div class="hidden lg:flex items-center gap-6">
+                        <a href="#mentors" class="text-gray-400 hover:text-white transition text-sm font-medium">Browse Mentors</a>
+                        <div class="relative group">
+                            <button class="text-gray-400 hover:text-white transition text-sm font-medium flex items-center gap-1">
+                                Categories <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="absolute top-full left-0 mt-2 w-56 bg-gray-900 border border-gray-800 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <div class="p-2">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg">Engineering & Data</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg">Product & Design</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg">Marketing & Growth</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg">Business & Finance</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg">Leadership & Career</a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#how-it-works" class="text-gray-400 hover:text-white transition text-sm font-medium">How It Works</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-sm font-medium">For Teams</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Coin Balance (visible on small screens) -->
+                <div class="flex lg:hidden items-center gap-2 mr-2">
+                    <div class="flex items-center gap-2 bg-gray-800/80 border border-gray-700 rounded-full px-3 py-1.5 cursor-pointer" onclick="openBuyCoinsModal()">
+                        <div class="w-5 h-5 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-coins text-white text-[10px]"></i>
+                        </div>
+                        <span class="text-white font-bold text-sm" id="coin-balance-header-mobile">0</span>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-4">
+                    <!-- Coin Balance -->
+                    <div class="flex items-center gap-3 bg-gray-800/80 border border-gray-700 rounded-full px-4 py-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-coins text-white text-xs"></i>
+                            </div>
+                            <span class="text-white font-bold" id="coin-balance">0</span>
+                        </div>
+                        <div class="w-px h-4 bg-gray-600"></div>
+                        <a href="#" class="text-amber-400 hover:text-amber-300 transition text-sm font-medium whitespace-nowrap" onclick="openBuyCoinsModal()">Buy more coin</a>
+                    </div>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm font-medium">Become a Mentor</a>
+                    <button class="text-gray-300 hover:text-white transition text-sm font-medium px-4 py-2">Log In</button>
+                    <button onclick="openSignupModal()" class="bg-gradient-to-r from-teal-600 to-amber-500 text-white px-5 py-2 rounded-lg hover:from-teal-500 hover:to-amber-400 transition text-sm font-semibold shadow-lg shadow-teal-500/10">Sign Up Free</button>
+                </div>
+
+                <button class="lg:hidden text-gray-300 hover:text-white p-2 rounded-lg hover:bg-gray-800 transition" onclick="toggleMenu()" id="menu-toggle-btn" aria-label="Toggle menu">
+                    <i class="fas fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-900 border-t border-gray-800">
+            <div class="px-4 py-4 space-y-3">
+                <!-- Mobile Coin Balance -->
+                <div class="flex items-center justify-between bg-gray-800/80 border border-gray-700 rounded-xl px-4 py-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-coins text-white text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Your Balance</p>
+                            <p class="text-lg font-bold text-white"><span id="coin-balance-mobile">0</span> Coins</p>
+                        </div>
+                    </div>
+                    <button onclick="openBuyCoinsModal(); toggleMenu();" class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-amber-400 hover:to-orange-400 transition">
+                        <i class="fas fa-plus mr-1"></i> Buy more
+                    </button>
+                </div>
+
+                <hr class="border-gray-800">
+
+                <a href="#mentors" onclick="toggleMenu()" class="flex items-center gap-3 text-gray-300 py-3 px-2 hover:bg-gray-800 rounded-lg transition">
+                    <i class="fas fa-users text-teal-400 w-5"></i>
+                    <span>Browse Mentors</span>
+                </a>
+
+                <!-- Categories Dropdown -->
+                <div class="relative">
+                    <button onclick="toggleMobileCategories()" class="flex items-center justify-between w-full text-gray-300 py-3 px-2 hover:bg-gray-800 rounded-lg transition">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-th-large text-teal-400 w-5"></i>
+                            <span>Categories</span>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs transition" id="mobile-categories-icon"></i>
+                    </button>
+                    <div id="mobile-categories" class="hidden pl-10 space-y-1 mt-1">
+                        <a href="#" class="block text-gray-400 py-2 px-2 hover:text-white hover:bg-gray-800 rounded-lg text-sm">Engineering & Data</a>
+                        <a href="#" class="block text-gray-400 py-2 px-2 hover:text-white hover:bg-gray-800 rounded-lg text-sm">Product & Design</a>
+                        <a href="#" class="block text-gray-400 py-2 px-2 hover:text-white hover:bg-gray-800 rounded-lg text-sm">Marketing & Growth</a>
+                        <a href="#" class="block text-gray-400 py-2 px-2 hover:text-white hover:bg-gray-800 rounded-lg text-sm">Business & Finance</a>
+                        <a href="#" class="block text-gray-400 py-2 px-2 hover:text-white hover:bg-gray-800 rounded-lg text-sm">Leadership & Career</a>
+                    </div>
+                </div>
+
+                <a href="#how-it-works" onclick="toggleMenu()" class="flex items-center gap-3 text-gray-300 py-3 px-2 hover:bg-gray-800 rounded-lg transition">
+                    <i class="fas fa-info-circle text-teal-400 w-5"></i>
+                    <span>How It Works</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 text-gray-300 py-3 px-2 hover:bg-gray-800 rounded-lg transition">
+                    <i class="fas fa-building text-teal-400 w-5"></i>
+                    <span>For Teams</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 text-gray-300 py-3 px-2 hover:bg-gray-800 rounded-lg transition">
+                    <i class="fas fa-chalkboard-teacher text-teal-400 w-5"></i>
+                    <span>Become a Mentor</span>
+                </a>
+
+                <hr class="border-gray-800">
+
+                <div class="space-y-2 pt-2">
+                    <button class="w-full flex items-center justify-center gap-2 text-gray-300 py-3 px-4 border border-gray-700 rounded-xl hover:bg-gray-800 transition">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Log In</span>
+                    </button>
+                    <button onclick="openSignupModal(); toggleMenu();" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-teal-600 to-amber-500 text-white py-3 px-4 rounded-xl font-semibold hover:from-teal-500 hover:to-amber-400 transition">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Sign Up Free</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-28 pb-20 px-4 relative">
+        <div class="hero-aurora"></div>
+        <div class="hero-grid"></div>
+
+        <!-- Floating Elements (subtle) -->
+        <div class="absolute top-36 left-6 md:left-10 w-72 h-72 bg-teal-500/20 rounded-full blur-3xl floating-element"></div>
+        <div class="absolute bottom-16 right-6 md:right-10 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl floating-element" style="animation-delay: -3s;"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/20 rounded-full px-4 py-2 mb-6">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-teal-200 text-sm font-medium">Over 3,000+ mentors available</span>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight tracking-tight font-display">
+                    Master in <span class="gradient-text" id="typewriter-text"></span><br>
+                    <span class="text-gray-500 text-3xl md:text-5xl">with expert mentors.</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Get 1-on-1 mentorship from industry experts at top companies.
+                    Find your perfect match and accelerate your career.
+                </p>
+
+                <!-- Search Bar -->
+                <div class="bg-gray-900/70 backdrop-blur-sm rounded-2xl p-3 max-w-3xl mx-auto border border-gray-800 shadow-2xl">
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <div class="flex-1 relative">
+                            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="text" id="search-input" placeholder="Search by skill, role, or company..."
+                                class="w-full pl-11 pr-4 py-3.5 bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm">
+                        </div>
+                        <button onclick="performSearch()" class="bg-gradient-to-r from-teal-600 to-amber-500 text-white px-8 py-3.5 rounded-xl hover:from-teal-500 hover:to-amber-400 transition font-semibold flex items-center justify-center gap-2 text-sm shadow-lg shadow-teal-500/10">
+                            Find Mentors
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 mt-4 px-1">
+                        <span class="text-xs text-gray-500">Popular:</span>
+                        <button class="text-xs bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-700 transition">Python</button>
+                        <button class="text-xs bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-700 transition">Product Management</button>
+                        <button class="text-xs bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-700 transition">UX Design</button>
+                        <button class="text-xs bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-700 transition">Data Science</button>
+                        <button class="text-xs bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-700 transition">Career Change</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16">
+                <div class="stats-card rounded-xl p-5 text-center border border-gray-800" data-aos="fade-up" data-aos-delay="0">
+                    <div class="text-3xl font-bold text-white mb-1 font-display">3,000+</div>
+                    <div class="text-sm text-gray-400">Expert Mentors</div>
+                </div>
+                <div class="stats-card rounded-xl p-5 text-center border border-gray-800" data-aos="fade-up" data-aos-delay="80">
+                    <div class="text-3xl font-bold text-white mb-1 font-display">50,000+</div>
+                    <div class="text-sm text-gray-400">Sessions Completed</div>
+                </div>
+                <div class="stats-card rounded-xl p-5 text-center border border-gray-800" data-aos="fade-up" data-aos-delay="160">
+                    <div class="text-3xl font-bold text-white mb-1 font-display">4.9/5</div>
+                    <div class="text-sm text-gray-400">Average Rating</div>
+                </div>
+                <div class="stats-card rounded-xl p-5 text-center border border-gray-800" data-aos="fade-up" data-aos-delay="240">
+                    <div class="text-3xl font-bold text-white mb-1 font-display">150+</div>
+                    <div class="text-sm text-gray-400">Countries</div>
+                </div>
+            </div>
+
+            <!-- Company Logos -->
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-6">Mentors from world's leading companies</p>
+
+                <div class="mt-6 w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
+                    <ul class="flex items-center justify-center md:justify-start [&_li]:mx-8 animate-infinite-scroll opacity-60 grayscale">
+                        <li><i class="fab fa-google text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-meta text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-amazon text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-apple text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-microsoft text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-spotify text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-uber text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-airbnb text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                    </ul>
+                    <ul class="flex items-center justify-center md:justify-start [&_li]:mx-8 animate-infinite-scroll opacity-60 grayscale" aria-hidden="true">
+                        <li><i class="fab fa-google text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-meta text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-amazon text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-apple text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-microsoft text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-spotify text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-uber text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                        <li><i class="fab fa-airbnb text-4xl text-gray-600 hover:text-gray-400 transition"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 px-4 bg-gray-950 border-b border-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-8" data-aos="fade-up">
+                <h2 class="text-2xl font-bold text-white font-display">Browse by Category</h2>
+                <a href="#" class="text-teal-400 hover:text-teal-300 text-sm font-medium flex items-center gap-1">
+                    View all <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <a href="#" class="category-card bg-gray-900 border border-gray-800 rounded-xl p-5 text-center" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-12 h-12 bg-teal-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-code text-teal-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm mb-1">Engineering</h3>
+                    <p class="text-xs text-gray-500">842 mentors</p>
+                </a>
+
+                <a href="#" class="category-card bg-gray-900 border border-gray-800 rounded-xl p-5 text-center" data-aos="fade-up" data-aos-delay="60">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-palette text-emerald-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm mb-1">Design</h3>
+                    <p class="text-xs text-gray-500">456 mentors</p>
+                </a>
+
+                <a href="#" class="category-card bg-gray-900 border border-gray-800 rounded-xl p-5 text-center" data-aos="fade-up" data-aos-delay="120">
+                    <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-chart-line text-amber-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm mb-1">Marketing</h3>
+                    <p class="text-xs text-gray-500">324 mentors</p>
+                </a>
+
+                <a href="#" class="category-card bg-gray-900 border border-gray-800 rounded-xl p-5 text-center" data-aos="fade-up" data-aos-delay="180">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-cubes text-orange-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm mb-1">Product</h3>
+                    <p class="text-xs text-gray-500">512 mentors</p>
+                </a>
+
+                <a href="#" class="category-card bg-gray-900 border border-gray-800 rounded-xl p-5 text-center" data-aos="fade-up" data-aos-delay="240">
+                    <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-database text-cyan-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm mb-1">Data Science</h3>
+                    <p class="text-xs text-gray-500">287 mentors</p>
+                </a>
+
+                <a href="#" class="category-card bg-gray-900 border border-gray-800 rounded-xl p-5 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-pink-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-briefcase text-pink-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-sm mb-1">Business</h3>
+                    <p class="text-xs text-gray-500">398 mentors</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentor Listings -->
+    <section id="mentors" class="py-20 px-4 bg-gray-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10" data-aos="fade-up">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2 font-display">Featured Mentors</h2>
+                    <p class="text-gray-400">Hand-picked experts ready to help you level up</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <select class="bg-gray-900 border border-gray-800 text-gray-300 text-sm rounded-lg px-4 py-2.5 focus:ring-teal-500 focus:border-teal-500">
+                        <option>All Categories</option>
+                        <option>Engineering</option>
+                        <option>Design</option>
+                        <option>Product</option>
+                        <option>Marketing</option>
+                    </select>
+                    <select class="bg-gray-900 border border-gray-800 text-gray-300 text-sm rounded-lg px-4 py-2.5 focus:ring-teal-500 focus:border-teal-500">
+                        <option>Sort by: Recommended</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Rating</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="mentor-grid">
+                <!-- Mentor cards injected by JavaScript -->
+            </div>
+
+            <div class="text-center mt-12" data-aos="fade-up">
+                <button class="bg-gray-900 border border-gray-700 text-gray-300 px-8 py-3 rounded-xl hover:bg-gray-800 hover:border-gray-600 transition font-semibold">
+                    Load More Mentors
+                    <i class="fas fa-chevron-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 px-4 bg-gray-900 border-y border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 font-display">How Menthorium Works</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Get matched with your perfect mentor in minutes, not months</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-16 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-teal-600 via-emerald-600 to-amber-500"></div>
+
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-600 to-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-teal-500/15 relative z-10">
+                        <i class="fas fa-search text-white text-xl"></i>
+                    </div>
+                    <div class="bg-teal-500/10 text-teal-300 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">STEP 1</div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-display">Find Your Match</h3>
+                    <p class="text-gray-400 leading-relaxed">Browse mentors by skill, industry, or goal. Read reviews, check availability, and find your perfect match.</p>
+                </div>
+
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="90">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-600 to-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-teal-500/15 relative z-10">
+                        <i class="fas fa-handshake text-white text-xl"></i>
+                    </div>
+                    <div class="bg-teal-500/10 text-teal-300 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">STEP 2</div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-display">Apply & Connect</h3>
+                    <p class="text-gray-400 leading-relaxed">Send an application to your chosen mentor. Most mentors respond within 48 hours. Start with a free intro call.</p>
+                </div>
+
+                <div class="text-center relative" data-aos="fade-up" data-aos-delay="180">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-600 to-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-teal-500/15 relative z-10">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <div class="bg-teal-500/10 text-teal-300 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">STEP 3</div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-display">Grow Together</h3>
+                    <p class="text-gray-400 leading-relaxed">Meet regularly via video calls, get unlimited messaging, and track your progress with personalized guidance.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6 mt-16 pt-16 border-t border-gray-800">
+                <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-10 h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-check text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-1 font-display">Free Intro Call</h4>
+                        <p class="text-sm text-gray-500">Try before you commit with a free 15-min call</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="70">
+                    <div class="w-10 h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-shield-alt text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-1 font-display">Satisfaction Guarantee</h4>
+                        <p class="text-sm text-gray-500">Full refund if you're not satisfied</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="140">
+                    <div class="w-10 h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-comments text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-1 font-display">Unlimited Messaging</h4>
+                        <p class="text-sm text-gray-500">Chat with your mentor anytime</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4" data-aos="fade-up" data-aos-delay="210">
+                    <div class="w-10 h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-calendar-times text-emerald-400"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white mb-1 font-display">Cancel Anytime</h4>
+                        <p class="text-sm text-gray-500">No long-term contracts required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 px-4 bg-gray-950">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 font-display">Success Stories</h2>
+                <p class="text-gray-400 text-lg">Join thousands who've transformed their careers</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex items-center gap-1 mb-4 review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">"My mentor helped me land a senior role at Google in just 3 months. The mock interviews and personalized feedback were game-changing. Worth every coin!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face" alt="User" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-white font-display">Michael Torres</h4>
+                            <p class="text-sm text-gray-500">Software Engineer → Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="80">
+                    <div class="flex items-center gap-1 mb-4 review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">"Transitioning from marketing to PM seemed impossible until I found my mentor. She gave me a clear roadmap and I'm now a PM at Stripe!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face" alt="User" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-white font-display">Jessica Park</h4>
+                            <p class="text-sm text-gray-500">Marketing → Product Manager</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="160">
+                    <div class="flex items-center gap-1 mb-4 review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 leading-relaxed">"The weekly calls with my mentor gave me clarity and confidence. I doubled my freelance rates and now work with Fortune 500 clients."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="User" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-white font-display">Daniel Lee</h4>
+                            <p class="text-sm text-gray-500">Freelance Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Mentor CTA -->
+    <section class="py-20 px-4 bg-gradient-to-br from-teal-700 via-emerald-700 to-amber-600 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 font-display">Ready to Share Your Expertise?</h2>
+            <p class="text-xl text-teal-50/90 mb-10 max-w-2xl mx-auto">Join 3,000+ mentors earning up to $10k/month while helping others grow. Set your own schedule and rates.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#" class="bg-white text-teal-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition shadow-xl inline-flex items-center justify-center gap-2">
+                    <i class="fas fa-user-plus"></i>
+                    Become a Mentor
+                </a>
+                <a href="#mentors" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition inline-flex items-center justify-center gap-2">
+                    <i class="fas fa-search"></i>
+                    Find a Mentor
+                </a>
+            </div>
+
+            <div class="mt-12 flex flex-wrap justify-center gap-8 text-teal-50/90">
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle"></i><span>Keep 80% of earnings</span></div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle"></i><span>Flexible schedule</span></div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle"></i><span>Global community</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-16 px-4 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2" data-aos="fade-up">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-teal-500 to-amber-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white font-display">Menthorium</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 max-w-xs">The #1 platform for finding mentors and growing your career. Trusted by professionals worldwide.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-500 hover:text-teal-300 transition"><i class="fab fa-twitter text-lg"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-teal-300 transition"><i class="fab fa-linkedin text-lg"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-teal-300 transition"><i class="fab fa-instagram text-lg"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-teal-300 transition"><i class="fab fa-youtube text-lg"></i></a>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="80">
+                    <h4 class="font-semibold text-white mb-4 text-sm font-display">For Mentees</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-teal-300 transition">Find a Mentor</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Browse Categories</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="160">
+                    <h4 class="font-semibold text-white mb-4 text-sm font-display">For Mentors</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-teal-300 transition">Become a Mentor</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Mentor Dashboard</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Resources</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Community</a></li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="240">
+                    <h4 class="font-semibold text-white mb-4 text-sm font-display">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-teal-300 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-teal-300 transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4" data-aos="fade-up">
+                <p class="text-sm text-gray-500">© 2024 Menthorium. All rights reserved.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="hover:text-teal-300 transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-teal-300 transition">Terms of Service</a>
+                    <a href="#" class="hover:text-teal-300 transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Welcome Popup Modal -->
+    <div id="welcome-popup" class="fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div class="popup-overlay absolute inset-0 bg-black/80" onclick="closeWelcomePopup()"></div>
+        <div class="popup-content relative bg-gray-900 rounded-3xl overflow-hidden max-w-md w-full border border-gray-700 shadow-2xl">
+            <button onclick="closeWelcomePopup()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition w-10 h-10 rounded-full hover:bg-gray-800 flex items-center justify-center z-10" aria-label="Close">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+
+            <div class="p-8 text-center">
+                <div class="relative w-32 h-32 mx-auto mb-6">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-orange-500/20 rounded-full animate-ping"></div>
+                    <div class="absolute inset-2 bg-gradient-to-br from-amber-400/30 to-orange-500/30 rounded-full animate-pulse"></div>
+                    <div class="absolute inset-4 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center coin-shine shadow-lg shadow-orange-500/30">
+                        <i class="fas fa-coins text-white text-4xl"></i>
+                    </div>
+                </div>
+
+                <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 mb-4">
+                    <i class="fas fa-gift text-emerald-400"></i>
+                    <span class="text-emerald-300 text-sm font-semibold">Welcome Bonus!</span>
+                </div>
+
+                <h2 class="text-3xl font-bold text-white mb-3 font-display">Get 100 Free Coins!</h2>
+
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    Sign up now and receive <span class="text-amber-400 font-bold">100 Menthorium Coins</span> as a welcome gift.
+                    Use them to book sessions with world-class mentors!
+                </p>
+
+                <div class="bg-gray-800/50 rounded-xl p-4 mb-6">
+                    <div class="flex items-center justify-center gap-6 text-sm">
+                        <div class="flex items-center gap-2 text-gray-300"><i class="fas fa-check-circle text-emerald-400"></i><span>Free to join</span></div>
+                        <div class="flex items-center gap-2 text-gray-300"><i class="fas fa-check-circle text-emerald-400"></i><span>No credit card</span></div>
+                    </div>
+                </div>
+
+                <button onclick="goToSignup()" class="block w-full bg-gradient-to-r from-teal-600 to-amber-500 text-white py-4 rounded-xl font-bold text-lg hover:from-teal-500 hover:to-amber-400 transition shadow-lg shadow-teal-500/10 mb-4 cursor-pointer">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Get Started Free
+                </button>
+
+                <p class="text-xs text-gray-500">Join 50,000+ professionals already growing with Menthorium</p>
+            </div>
+
+            <div class="h-1 bg-gradient-to-r from-teal-500 via-emerald-500 to-amber-500"></div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+        <div class="popup-overlay absolute inset-0 bg-black/80" onclick="closeSignupModal()"></div>
+        <div class="popup-content relative bg-gray-900 rounded-3xl overflow-hidden max-w-lg w-full border border-gray-700 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeSignupModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition w-10 h-10 rounded-full hover:bg-gray-800 flex items-center justify-center z-10" aria-label="Close">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+
+            <div class="bg-gradient-to-r from-teal-700 to-amber-600 p-8 text-center">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-white font-display">Menthorium</span>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2 font-display">Create Your Account</h2>
+                <p class="text-white/80">Start your journey with 100 free coins!</p>
+            </div>
+
+            <div class="p-8">
+                <div class="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-xl p-4 mb-6 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center coin-shine flex-shrink-0">
+                        <i class="fas fa-coins text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-amber-400 font-bold">Welcome Bonus!</p>
+                        <p class="text-sm text-gray-400">Get 100 free coins when you sign up today</p>
+                    </div>
+                </div>
+
+                <form id="signup-form" onsubmit="handleSignup(event)">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="text" id="signup-name" required placeholder="John Doe"
+                                class="w-full pl-11 pr-4 py-3 bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                        <div class="relative">
+                            <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="email" id="signup-email" required placeholder="john@example.com"
+                                class="w-full pl-11 pr-4 py-3 bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                            <input type="password" id="signup-password" required placeholder="••••••••" minlength="8"
+                                class="w-full pl-11 pr-12 py-3 bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                            <button type="button" onclick="togglePassword()" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300" aria-label="Toggle password">
+                                <i class="fas fa-eye" id="password-toggle-icon"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Minimum 8 characters</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">I want to</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="relative cursor-pointer role-option" onclick="selectRole(this)">
+                                <input type="radio" name="role" value="mentee" class="sr-only" checked>
+                                <div class="role-card p-4 bg-gray-800 border-2 border-teal-500 bg-teal-500/10 rounded-xl text-center transition">
+                                    <i class="fas fa-user-graduate text-2xl text-teal-300 mb-2 block"></i>
+                                    <p class="font-medium text-white">Find a Mentor</p>
+                                    <p class="text-xs text-gray-500">Get guidance</p>
+                                </div>
+                            </label>
+                            <label class="relative cursor-pointer role-option" onclick="selectRole(this)">
+                                <input type="radio" name="role" value="mentor" class="sr-only">
+                                <div class="role-card p-4 bg-gray-800 border-2 border-gray-700 rounded-xl text-center transition">
+                                    <i class="fas fa-chalkboard-teacher text-2xl text-gray-400 mb-2 block"></i>
+                                    <p class="font-medium text-white">Become a Mentor</p>
+                                    <p class="text-xs text-gray-500">Share expertise</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="signup-terms" required class="mt-1 w-4 h-4 text-teal-600 bg-gray-800 border-gray-600 rounded focus:ring-teal-500">
+                            <span class="text-sm text-gray-400">
+                                I agree to the <a href="#" class="text-teal-300 hover:underline">Terms of Service</a> and <a href="#" class="text-teal-300 hover:underline">Privacy Policy</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-teal-600 to-amber-500 text-white py-4 rounded-xl font-bold text-lg hover:from-teal-500 hover:to-amber-400 transition shadow-lg shadow-teal-500/10 flex items-center justify-center gap-2">
+                        <i class="fas fa-rocket"></i>
+                        Create Account & Get 100 Coins
+                    </button>
+                </form>
+
+                <div class="flex items-center gap-4 my-6">
+                    <div class="flex-1 h-px bg-gray-700"></div>
+                    <span class="text-sm text-gray-500">or continue with</span>
+                    <div class="flex-1 h-px bg-gray-700"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="flex items-center justify-center gap-2 bg-gray-800 border border-gray-700 text-gray-300 py-3 rounded-xl hover:bg-gray-700 transition">
+                        <i class="fab fa-google text-red-400"></i>
+                        <span>Google</span>
+                    </button>
+                    <button class="flex items-center justify-center gap-2 bg-gray-800 border border-gray-700 text-gray-300 py-3 rounded-xl hover:bg-gray-700 transition">
+                        <i class="fab fa-linkedin text-blue-400"></i>
+                        <span>LinkedIn</span>
+                    </button>
+                </div>
+
+                <p class="text-center text-gray-400 mt-6">
+                    Already have an account?
+                    <a href="#" class="text-teal-300 hover:underline font-medium" onclick="closeSignupModal()">Log in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4">
+        <div class="popup-overlay absolute inset-0 bg-black/80" onclick="closeSuccessModal()"></div>
+        <div class="popup-content relative bg-gray-900 rounded-3xl overflow-hidden max-w-md w-full border border-gray-700 shadow-2xl">
+            <div class="p-8 text-center">
+                <div class="relative w-32 h-32 mx-auto mb-6">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-400/20 to-teal-500/20 rounded-full animate-ping"></div>
+                    <div class="absolute inset-2 bg-gradient-to-br from-emerald-400/30 to-teal-500/30 rounded-full animate-pulse"></div>
+                    <div class="absolute inset-4 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                        <i class="fas fa-check text-white text-4xl"></i>
+                    </div>
+                </div>
+
+                <h2 class="text-3xl font-bold text-white mb-3 font-display">Welcome to Menthorium!</h2>
+
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    Your account has been created successfully.
+                    <span class="text-amber-400 font-bold">100 coins</span> have been added to your account!
+                </p>
+
+                <div class="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 rounded-xl p-6 mb-6">
+                    <div class="flex items-center justify-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center coin-shine">
+                            <i class="fas fa-coins text-white text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-3xl font-bold text-white font-display">100</p>
+                            <p class="text-sm text-gray-400">coins added</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="closeSuccessModal()" class="w-full bg-gradient-to-r from-teal-600 to-amber-500 text-white py-4 rounded-xl font-bold text-lg hover:from-teal-500 hover:to-amber-400 transition shadow-lg shadow-teal-500/10">
+                    Start Exploring Mentors
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy Coins Modal -->
+    <div id="buy-coins-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="popup-overlay absolute inset-0 bg-black/80" onclick="closeBuyCoinsModal()"></div>
+        <div class="popup-content relative bg-gray-900 rounded-3xl overflow-hidden max-w-2xl w-full border border-gray-700 shadow-2xl">
+            <div class="flex items-center justify-between p-6 border-b border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-coins text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white font-display">Buy Menthorium Coins</h3>
+                        <p class="text-sm text-gray-500">Choose a package that suits you</p>
+                    </div>
+                </div>
+                <button onclick="closeBuyCoinsModal()" class="text-gray-400 hover:text-white transition w-10 h-10 rounded-lg hover:bg-gray-800 flex items-center justify-center" aria-label="Close">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 hover:border-amber-500/50 transition cursor-pointer tilt" data-tilt onclick="selectCoinPackage(100, 10)">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-coins text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-white font-display">100</div>
+                                <div class="text-xs text-gray-500">coins</div>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-bold text-white mb-2 font-display">$10</div>
+                        <div class="text-sm text-gray-500">$0.10 per coin</div>
+                    </div>
+
+                    <div class="neon-border tilt" data-tilt onclick="selectCoinPackage(500, 40)">
+                        <div class="neon-content bg-gray-800 rounded-2xl p-6 relative cursor-pointer border border-amber-500/30">
+                            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-black text-xs font-bold px-3 py-1 rounded-full">
+                                MOST POPULAR
+                            </div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center coin-shine">
+                                    <i class="fas fa-coins text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-white font-display">500</div>
+                                    <div class="text-xs text-gray-500">coins</div>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-bold text-white mb-2 font-display">$40 <span class="text-sm text-emerald-400">Save 20%</span></div>
+                            <div class="text-sm text-gray-500">$0.08 per coin</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 hover:border-amber-500/50 transition cursor-pointer tilt" data-tilt onclick="selectCoinPackage(1200, 80)">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-coins text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-white font-display">1200</div>
+                                <div class="text-xs text-gray-500">coins</div>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-bold text-white mb-2 font-display">$80 <span class="text-sm text-emerald-400">Save 33%</span></div>
+                        <div class="text-sm text-gray-500">$0.067 per coin</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-gray-800/50 rounded-xl p-4 flex items-center gap-4">
+                    <div class="w-10 h-10 bg-teal-500/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-info-circle text-teal-300"></i>
+                    </div>
+                    <p class="text-sm text-gray-400">Coins never expire and can be used for mentor sessions, resources, and exclusive features.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mentor Profile Modal -->
+    <div id="mentor-modal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/80" onclick="closeMentorModal()"></div>
+        <div class="absolute inset-2 md:inset-6 lg:inset-12 bg-gray-900 rounded-2xl overflow-hidden flex flex-col border border-gray-800">
+            <div class="flex items-center justify-between p-4 md:p-6 border-b border-gray-800 bg-gray-900/95 backdrop-blur-sm">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 bg-gradient-to-br from-teal-500 to-amber-500 rounded-md flex items-center justify-center">
+                        <i class="fas fa-leaf text-white text-xs"></i>
+                    </div>
+                    <span class="font-semibold text-white font-display">Mentor Profile</span>
+                </div>
+                <button onclick="closeMentorModal()" class="text-gray-400 hover:text-white transition w-10 h-10 rounded-lg hover:bg-gray-800 flex items-center justify-center" aria-label="Close">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Social Proof Notification -->
+    <div id="live-notification" class="fixed bottom-4 left-4 z-50 transform translate-y-24 opacity-0 transition-all duration-500">
+        <div class="bg-gray-800/90 backdrop-blur border border-gray-700 rounded-xl p-4 shadow-2xl flex items-center gap-3 w-80">
+            <div class="relative">
+                <img id="notif-img" src="" class="w-10 h-10 rounded-full object-cover border border-gray-600" alt="User avatar">
+                <div class="absolute -bottom-1 -right-1 bg-teal-500 rounded-full p-0.5 border-2 border-gray-800">
+                    <i class="fas fa-check text-[8px] text-white"></i>
+                </div>
+            </div>
+            <div>
+                <p class="text-xs text-gray-400"><span id="notif-name" class="font-bold text-gray-200">User</span> just booked a session</p>
+                <p class="text-xs text-teal-400 font-medium mt-0.5" id="notif-action">Python Mentorship</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor (desktop) -->
+    <div id="cursor" class="custom-cursor hidden md:block"></div>
+    <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Mentor Data
+        const mentors = [
+            {
+                id: 1,
+                name: "David Chen",
+                title: "Staff Software Engineer",
+                company: "Google",
+                companyLogo: "fab fa-google",
+                experience: "10+ years",
+                rating: 4.98,
+                reviews: 127,
+                reviewsList: [
+                    { name: "Alex M.", text: "David is an incredible mentor. His system design knowledge is unmatched!", rating: 5, date: "2 weeks ago" },
+                    { name: "Sarah K.", text: "Helped me prepare for Google interviews. Got the offer!", rating: 5, date: "1 month ago" },
+                    { name: "James L.", text: "Very patient and knowledgeable. Worth every coin.", rating: 5, date: "2 months ago" }
+                ],
+                coinPrice: 350,
+                responseTime: "< 2 hours",
+                available: true,
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
+                video: "https://assets.mixkit.co/videos/preview/mixkit-man-working-on-his-laptop-308-large.mp4",
+                skills: ["Python", "System Design", "AI/ML", "Algorithms", "Backend", "Distributed Systems"],
+                bio: "I'm a Staff Engineer at Google with 10+ years of experience building large-scale distributed systems. Previously at Meta and Amazon. I've helped 100+ engineers land offers at FAANG companies and level up their careers.",
+                helpWith: ["FAANG Interview Prep", "System Design", "Career Advancement", "Technical Leadership", "Code Reviews", "Resume Optimization"],
+                languages: ["English", "Mandarin"],
+                timezone: "PST (UTC-8)",
+                totalMentees: 156,
+                schedule: {
+                    "Mon": ["09:00", "10:00", "14:00", "15:00", "16:00"],
+                    "Tue": ["09:00", "10:00", "11:00"],
+                    "Wed": ["14:00", "15:00", "16:00", "17:00"],
+                    "Thu": ["09:00", "10:00", "14:00"],
+                    "Fri": ["10:00", "11:00", "14:00", "15:00"],
+                    "Sat": [],
+                    "Sun": []
+                }
+            },
+            {
+                id: 2,
+                name: "Sarah Miller",
+                title: "Director of Marketing",
+                company: "Meta",
+                companyLogo: "fab fa-meta",
+                experience: "8+ years",
+                rating: 5.0,
+                reviews: 89,
+                reviewsList: [
+                    { name: "Emily R.", text: "Sarah's growth strategies helped us 3x our MRR!", rating: 5, date: "1 week ago" },
+                    { name: "Tom B.", text: "Best marketing mentor on the platform.", rating: 5, date: "3 weeks ago" }
+                ],
+                coinPrice: 280,
+                responseTime: "< 4 hours",
+                available: true,
+                image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
+                video: "https://assets.mixkit.co/videos/preview/mixkit-woman-working-on-her-laptop-311-large.mp4",
+                skills: ["Growth Marketing", "SEO", "Analytics", "Content Strategy", "Brand Building", "Paid Ads"],
+                bio: "Marketing leader with 8+ years at Meta, Uber, and top startups. I specialize in growth marketing and have helped scale products from 0 to millions of users. Featured speaker at Growth Summit and MarketingConf.",
+                helpWith: ["Growth Strategy", "Marketing Career", "Analytics & Attribution", "Content Marketing", "Paid Acquisition", "Brand Development"],
+                languages: ["English", "Spanish"],
+                timezone: "EST (UTC-5)",
+                totalMentees: 98,
+                schedule: {
+                    "Mon": ["10:00", "11:00", "15:00", "16:00"],
+                    "Tue": ["09:00", "10:00", "11:00", "14:00"],
+                    "Wed": ["10:00", "11:00"],
+                    "Thu": ["14:00", "15:00", "16:00", "17:00"],
+                    "Fri": ["09:00", "10:00", "11:00"],
+                    "Sat": ["10:00", "11:00"],
+                    "Sun": []
+                }
+            },
+            {
+                id: 3,
+                name: "Marcus Johnson",
+                title: "Principal Product Manager",
+                company: "Amazon",
+                companyLogo: "fab fa-amazon",
+                experience: "12+ years",
+                rating: 4.92,
+                reviews: 203,
+                reviewsList: [
+                    { name: "Chris P.", text: "Marcus helped me break into PM from engineering. Life changing!", rating: 5, date: "1 week ago" },
+                    { name: "Nina S.", text: "His frameworks for product thinking are exceptional.", rating: 5, date: "2 weeks ago" }
+                ],
+                coinPrice: 420,
+                responseTime: "< 12 hours",
+                available: false,
+                image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
+                video: "https://assets.mixkit.co/videos/preview/mixkit-man-looking-at-camera-in-a-modern-office-325-large.mp4",
+                skills: ["Product Strategy", "Roadmapping", "Agile", "User Research", "Metrics", "Leadership"],
+                bio: "Principal PM at Amazon with 12+ years of product experience. Previously led products at Airbnb and LinkedIn. I've built and launched products used by hundreds of millions of users.",
+                helpWith: ["Breaking into PM", "PM Interviews", "Product Strategy", "Stakeholder Management", "Career Growth", "Leadership Skills"],
+                languages: ["English"],
+                timezone: "PST (UTC-8)",
+                totalMentees: 234,
+                schedule: {
+                    "Mon": [],
+                    "Tue": ["18:00", "19:00"],
+                    "Wed": [],
+                    "Thu": ["18:00", "19:00"],
+                    "Fri": [],
+                    "Sat": ["10:00", "11:00", "14:00"],
+                    "Sun": ["10:00", "11:00"]
+                }
+            },
+            {
+                id: 4,
+                name: "Emily Zhang",
+                title: "Design Director",
+                company: "Apple",
+                companyLogo: "fab fa-apple",
+                experience: "9+ years",
+                rating: 4.95,
+                reviews: 156,
+                reviewsList: [
+                    { name: "Ryan T.", text: "Emily's portfolio feedback got me my dream job at Figma!", rating: 5, date: "3 days ago" },
+                    { name: "Lisa M.", text: "Incredible eye for design. So grateful for her mentorship.", rating: 5, date: "2 weeks ago" }
+                ],
+                coinPrice: 320,
+                responseTime: "< 6 hours",
+                available: true,
+                image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face",
+                video: "https://assets.mixkit.co/videos/preview/mixkit-woman-with-laptop-in-a-cafe-338-large.mp4",
+                skills: ["Figma", "UX Research", "UI Design", "Design Systems", "Prototyping", "Visual Design"],
+                bio: "Design Director at Apple, previously at Airbnb and IDEO. I've designed products used by millions and love helping designers craft their portfolio and nail design interviews.",
+                helpWith: ["Portfolio Review", "Design Interviews", "UX Process", "Design Systems", "Career Transition", "Leadership"],
+                languages: ["English", "Mandarin"],
+                timezone: "PST (UTC-8)",
+                totalMentees: 178,
+                schedule: {
+                    "Mon": ["11:00", "14:00", "15:00"],
+                    "Tue": ["10:00", "11:00", "14:00", "15:00"],
+                    "Wed": ["09:00", "10:00", "11:00"],
+                    "Thu": ["14:00", "15:00", "16:00"],
+                    "Fri": ["10:00", "11:00"],
+                    "Sat": [],
+                    "Sun": []
+                }
+            },
+            {
+                id: 5,
+                name: "James Wilson",
+                title: "VP of Finance",
+                company: "Goldman Sachs",
+                companyLogo: "fas fa-building",
+                experience: "15+ years",
+                rating: 4.88,
+                reviews: 94,
+                reviewsList: [
+                    { name: "Mike D.", text: "James helped me break into investment banking. Incredible mentor!", rating: 5, date: "1 month ago" }
+                ],
+                coinPrice: 480,
+                responseTime: "< 24 hours",
+                available: true,
+                image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&h=150&fit=crop&crop=face",
+                video: "https://assets.mixkit.co/videos/preview/mixkit-businessman-working-on-his-computer-433-large.mp4",
+                skills: ["Investment Banking", "Venture Capital", "M&A", "Financial Modeling", "Valuation", "Private Equity"],
+                bio: "VP at Goldman Sachs with 15+ years in investment banking and VC. I help professionals break into finance, master technical skills, and navigate career transitions.",
+                helpWith: ["IB/VC Recruiting", "Financial Modeling", "Case Studies", "Networking", "Career Pivots", "MBA Applications"],
+                languages: ["English"],
+                timezone: "EST (UTC-5)",
+                totalMentees: 112,
+                schedule: {
+                    "Mon": ["08:00", "09:00", "17:00", "18:00"],
+                    "Tue": ["08:00", "09:00"],
+                    "Wed": ["17:00", "18:00", "19:00"],
+                    "Thu": ["08:00", "09:00", "17:00"],
+                    "Fri": ["08:00", "09:00"],
+                    "Sat": [],
+                    "Sun": []
+                }
+            },
+            {
+                id: 6,
+                name: "Lisa Thompson",
+                title: "Senior Data Scientist",
+                company: "Netflix",
+                companyLogo: "fas fa-film",
+                experience: "7+ years",
+                rating: 4.97,
+                reviews: 178,
+                reviewsList: [
+                    { name: "Kevin L.", text: "Lisa made ML concepts so accessible. Got my dream data science job!", rating: 5, date: "2 weeks ago" }
+                ],
+                coinPrice: 300,
+                responseTime: "< 3 hours",
+                available: true,
+                image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150&h=150&fit=crop&crop=face",
+                video: "https://assets.mixkit.co/videos/preview/mixkit-woman-smiling-at-the-camera-in-a-office-307-large.mp4",
+                skills: ["Machine Learning", "Python", "SQL", "Deep Learning", "Statistics", "A/B Testing"],
+                bio: "Senior Data Scientist at Netflix, expert in ML and recommendation systems. I've helped 50+ professionals transition into data science and land roles at top companies.",
+                helpWith: ["Data Science Interviews", "ML Projects", "Python/SQL", "Career Transition", "Portfolio Building", "Statistics"],
+                languages: ["English", "French"],
+                timezone: "PST (UTC-8)",
+                totalMentees: 189,
+                schedule: {
+                    "Mon": ["12:00", "13:00", "14:00"],
+                    "Tue": ["10:00", "11:00", "12:00", "13:00"],
+                    "Wed": ["12:00", "13:00", "14:00", "15:00"],
+                    "Thu": ["10:00", "11:00"],
+                    "Fri": ["12:00", "13:00", "14:00"],
+                    "Sat": ["09:00", "10:00"],
+                    "Sun": []
+                }
+            }
+        ];
+
+        function renderMentorCards() {
+            const grid = document.getElementById('mentor-grid');
+            grid.innerHTML = mentors.map((mentor, index) => `
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden card-hover cursor-pointer tilt" data-tilt data-aos="fade-up" onclick="openMentorModal(${index})">
+                    <div class="p-6">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="relative">
+                                <div class="relative group/avatar overflow-hidden rounded-full w-[72px] h-[72px] border-2 border-gray-700">
+                                    <img src="${mentor.image}" alt="${mentor.name}"
+                                         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 group-hover/avatar:opacity-0">
+
+                                    <video muted loop playsinline preload="metadata"
+                                           class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover/avatar:opacity-100 transition-opacity duration-300"
+                                           onmouseover="this.play()" onmouseout="this.pause(); this.currentTime=0;">
+                                        <source src="${mentor.video || ''}" type="video/mp4">
+                                    </video>
+                                </div>
+                                ${mentor.available ? '<div class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 rounded-full border-2 border-gray-900"></div>' : ''}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-bold text-white text-lg truncate font-display">${mentor.name}</h3>
+                                <p class="text-gray-400 text-sm truncate">${mentor.title}</p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <i class="${mentor.companyLogo} text-gray-500 text-sm"></i>
+                                    <span class="text-gray-500 text-sm">${mentor.company}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            ${mentor.skills.slice(0, 3).map(skill => `<span class="skill-tag text-xs">${skill}</span>`).join('')}
+                            ${mentor.skills.length > 3 ? `<span class="text-xs text-gray-500 px-2 py-1">+${mentor.skills.length - 3}</span>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-4 mb-4 text-sm">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-amber-400 text-xs"></i>
+                                <span class="text-white font-medium">${mentor.rating}</span>
+                                <span class="text-gray-500">(${mentor.reviews})</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-gray-500">
+                                <i class="fas fa-user-friends text-xs"></i>
+                                <span>${mentor.totalMentees} mentees</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="badge response-badge"><i class="fas fa-bolt mr-1"></i>Responds ${mentor.responseTime}</span>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-800">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-coins text-white text-xs"></i>
+                                </div>
+                                <span class="text-2xl font-bold text-white font-display">${mentor.coinPrice}</span>
+                                <span class="text-gray-500 text-sm"> / month</span>
+                            </div>
+                            <button class="bg-gradient-to-r from-teal-600 to-amber-500 text-white px-4 py-2 rounded-lg hover:from-teal-500 hover:to-amber-400 transition text-sm font-semibold shadow-md shadow-teal-500/10" onclick="event.stopPropagation()">
+                                View Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Refresh animations & re-init tilt for injected elements
+            if (window.AOS) AOS.refreshHard();
+            initTilt();
+            if (typeof bindCursorHoverTargets === 'function') bindCursorHoverTargets(grid);
+        }
+
+        function openMentorModal(index) {
+            const mentor = mentors[index];
+            const modal = document.getElementById('mentor-modal');
+            const content = document.getElementById('modal-content');
+
+            const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+            content.innerHTML = `
+                <div class="grid lg:grid-cols-3 gap-0">
+                    <div class="lg:col-span-2 p-6 md:p-8">
+                        <div class="flex flex-col md:flex-row gap-6 mb-8">
+                            <div class="relative flex-shrink-0">
+                                <img src="${mentor.image}" alt="${mentor.name}" class="mentor-avatar-lg border-4 border-gray-700">
+                                ${mentor.available ? '<div class="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 rounded-full border-3 border-gray-900"></div>' : ''}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white font-display">${mentor.name}</h2>
+                                    <span class="badge ${mentor.available ? 'bg-emerald-500/10 text-emerald-300' : 'bg-amber-500/10 text-amber-300'}">${mentor.available ? 'Available' : 'Waitlist'}</span>
+                                </div>
+                                <p class="text-gray-400 text-lg mb-2">${mentor.title}</p>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i class="${mentor.companyLogo} text-gray-500"></i>
+                                    <span class="text-gray-500">${mentor.company} · ${mentor.experience}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-4 text-sm">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-amber-400"></i>
+                                        <span class="text-white font-semibold">${mentor.rating}</span>
+                                        <span class="text-gray-500">(${mentor.reviews} reviews)</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 text-gray-400">
+                                        <i class="fas fa-user-friends"></i>
+                                        <span>${mentor.totalMentees} mentees</span>
+                                    </div>
+                                    <span class="badge response-badge"><i class="fas fa-bolt mr-1"></i>Responds ${mentor.responseTime}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-gray-800 mb-6">
+                            <div class="flex gap-6">
+                                <button class="tab-active pb-3 text-sm font-semibold">About</button>
+                                <button class="pb-3 text-sm font-semibold text-gray-500 hover:text-gray-300">Reviews (${mentor.reviews})</button>
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold text-white mb-3 font-display">About Me</h3>
+                            <p class="text-gray-400 leading-relaxed">${mentor.bio}</p>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold text-white mb-4 font-display">What I Can Help With</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                ${mentor.helpWith.map(item => `
+                                    <div class="flex items-center gap-2 text-gray-300">
+                                        <i class="fas fa-check-circle text-teal-300 text-sm"></i>
+                                        <span class="text-sm">${item}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold text-white mb-4 font-display">Skills & Expertise</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${mentor.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-white mb-4 font-display">Recent Reviews</h3>
+                            <div class="space-y-4">
+                                ${mentor.reviewsList.slice(0, 2).map(review => `
+                                    <div class="bg-gray-800/50 rounded-xl p-4">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="flex items-center gap-2">
+                                                <div class="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center text-white text-sm font-semibold">${review.name[0]}</div>
+                                                <span class="font-medium text-white text-sm">${review.name}</span>
+                                            </div>
+                                            <span class="text-xs text-gray-500">${review.date}</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 mb-2 review-stars text-xs">
+                                            ${Array(review.rating).fill('<i class="fas fa-star"></i>').join('')}
+                                        </div>
+                                        <p class="text-gray-400 text-sm">${review.text}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1 bg-gray-800/30 p-6 md:p-8 border-l border-gray-800">
+                        <div class="bg-gray-800 rounded-2xl p-6 mb-6 border border-gray-700">
+                            <div class="text-center mb-6">
+                                <div class="flex items-center justify-center gap-2 mb-1">
+                                    <div class="w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center coin-shine">
+                                        <i class="fas fa-coins text-white text-sm"></i>
+                                    </div>
+                                    <span class="text-3xl font-bold text-white font-display">${mentor.coinPrice}</span>
+                                    <span class="text-lg font-normal text-gray-400">/mo</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Billed monthly, cancel anytime</p>
+                            </div>
+
+                            <ul class="space-y-3 mb-6 text-sm">
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fas fa-check text-emerald-400"></i><span>Unlimited Q&A via chat</span></li>
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fas fa-check text-emerald-400"></i><span>2x monthly video calls (45min)</span></li>
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fas fa-check text-emerald-400"></i><span>Resume & portfolio review</span></li>
+                                <li class="flex items-center gap-3 text-gray-300"><i class="fas fa-check text-emerald-400"></i><span>Hands-on support</span></li>
+                            </ul>
+
+                            <button class="w-full bg-gradient-to-r from-teal-600 to-amber-500 text-white py-3 rounded-xl hover:from-teal-500 hover:to-amber-400 transition font-semibold mb-3 shadow-lg shadow-teal-500/10">Apply Now</button>
+                            <button class="w-full bg-gray-700 text-gray-300 py-3 rounded-xl hover:bg-gray-600 transition font-semibold">Book Intro Call - Free</button>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center"><i class="fas fa-globe text-gray-400"></i></div>
+                                <div><p class="text-sm text-gray-500">Languages</p><p class="text-sm text-white">${mentor.languages.join(", ")}</p></div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center"><i class="fas fa-clock text-gray-400"></i></div>
+                                <div><p class="text-sm text-gray-500">Timezone</p><p class="text-sm text-white">${mentor.timezone}</p></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+                            <h4 class="font-semibold text-white mb-4 flex items-center gap-2 font-display"><i class="fas fa-calendar-alt text-teal-300"></i>Weekly Availability</h4>
+                            <div class="space-y-2">
+                                ${days.map(day => {
+                                    const slots = mentor.schedule[day] || [];
+                                    return `
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-10 text-xs text-gray-500 font-medium">${day}</span>
+                                            <div class="flex-1 flex gap-1 flex-wrap">
+                                                ${slots.length > 0
+                                                    ? slots.slice(0, 4).map(time => `<span class="text-xs bg-teal-600/20 text-teal-200 px-2 py-0.5 rounded">${time}</span>`).join('') + (slots.length > 4 ? `<span class="text-xs text-gray-500">+${slots.length - 4}</span>` : '')
+                                                    : '<span class="text-xs text-gray-600">Not available</span>'
+                                                }
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            syncScrollLock();
+        }
+
+        function closeMentorModal() {
+            const modal = document.getElementById('mentor-modal');
+            modal.classList.add('hidden');
+            syncScrollLock();
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        }
+
+        function toggleMobileCategories() {
+            const categories = document.getElementById('mobile-categories');
+            const icon = document.getElementById('mobile-categories-icon');
+            categories.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function updateCoinBalance(amount) {
+            document.getElementById('coin-balance').textContent = amount;
+            document.getElementById('coin-balance-mobile').textContent = amount;
+            document.getElementById('coin-balance-header-mobile').textContent = amount;
+        }
+
+        function performSearch() {
+            const query = document.getElementById('search-input').value;
+            if (query) document.getElementById('mentors').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal/scroll lock manager (prevents "site stuck" when multiple modals interact)
+        // Uses a single source of truth: if ANY modal is open => lock scroll.
+        function setScrollLock(locked) {
+            document.documentElement.style.overflow = locked ? 'hidden' : '';
+            document.body.style.overflow = locked ? 'hidden' : '';
+        }
+
+        function anyModalOpen() {
+            const modalIds = ['welcome-popup', 'signup-modal', 'success-modal', 'buy-coins-modal', 'mentor-modal'];
+            return modalIds.some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+        }
+
+        function syncScrollLock() {
+            setScrollLock(anyModalOpen());
+        }
+
+        function closeWelcomePopup() {
+            const popup = document.getElementById('welcome-popup');
+            if (popup) popup.classList.add('hidden');
+            // Do NOT persist dismissal to avoid "popup disappeared" during testing.
+            // (If you want once-per-user later, re-enable localStorage here.)
+            syncScrollLock();
+        }
+
+        function goToSignup() {
+            closeWelcomePopup();
+            openSignupModal();
+        }
+
+        function openSignupModal() {
+            const modal = document.getElementById('signup-modal');
+            modal.classList.remove('hidden');
+            syncScrollLock();
+        }
+
+        function closeSignupModal() {
+            const modal = document.getElementById('signup-modal');
+            modal.classList.add('hidden');
+            syncScrollLock();
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            syncScrollLock();
+            document.getElementById('mentors').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectRole(element) {
+            document.querySelectorAll('.role-option .role-card').forEach(card => {
+                card.classList.remove('border-teal-500', 'bg-teal-500/10');
+                card.classList.add('border-gray-700');
+                const icon = card.querySelector('i');
+                icon?.classList.remove('text-teal-300');
+                icon?.classList.add('text-gray-400');
+            });
+
+            const card = element.querySelector('.role-card');
+            card.classList.remove('border-gray-700');
+            card.classList.add('border-teal-500', 'bg-teal-500/10');
+            const icon = card.querySelector('i');
+            icon?.classList.remove('text-gray-400');
+            icon?.classList.add('text-teal-300');
+
+            element.querySelector('input').checked = true;
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('signup-password');
+            const toggleIcon = document.getElementById('password-toggle-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            closeSignupModal();
+            updateCoinBalance('100');
+
+            // Trigger Confetti
+            if (window.confetti) {
+                var duration = 3 * 1000;
+                var animationEnd = Date.now() + duration;
+                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+                function random(min, max) { return Math.random() * (max - min) + min; }
+
+                var interval = setInterval(function() {
+                    var timeLeft = animationEnd - Date.now();
+                    if (timeLeft <= 0) { return clearInterval(interval); }
+                    var particleCount = 50 * (timeLeft / duration);
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+                }, 250);
+            }
+
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.remove('hidden');
+            syncScrollLock();
+        }
+
+        function openBuyCoinsModal() {
+            const modal = document.getElementById('buy-coins-modal');
+            modal.classList.remove('hidden');
+            syncScrollLock();
+            initTilt();
+        }
+
+        function closeBuyCoinsModal() {
+            const modal = document.getElementById('buy-coins-modal');
+            modal.classList.add('hidden');
+            syncScrollLock();
+        }
+
+        function showToast(message) {
+            // Lightweight toast using the same visual language as the live notification
+            let toast = document.getElementById('toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast';
+                toast.className = 'fixed bottom-4 right-4 z-[90] translate-y-6 opacity-0 transition-all duration-300';
+                toast.innerHTML = `
+                    <div class="bg-gray-800/95 backdrop-blur border border-gray-700 rounded-xl p-4 shadow-2xl flex items-center gap-3 max-w-sm">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+                            <i class="fas fa-coins text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-white font-semibold">Purchase successful</p>
+                            <p class="text-xs text-gray-400" id="toast-msg"></p>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(toast);
+            }
+
+            const msgEl = toast.querySelector('#toast-msg');
+            if (msgEl) msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-6', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toast.__timer);
+            toast.__timer = setTimeout(() => {
+                toast.classList.add('translate-y-6', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        function selectCoinPackage(coins, price) {
+            const currentBalance = parseInt(document.getElementById('coin-balance').textContent) || 0;
+            const newBalance = currentBalance + coins;
+            updateCoinBalance(newBalance);
+            closeBuyCoinsModal();
+
+            // Quick confetti burst on purchase
+            if (window.confetti) {
+                confetti({
+                    particleCount: 90,
+                    spread: 70,
+                    origin: { y: 0.7 },
+                    zIndex: 1000
+                });
+            }
+
+            showToast(`+${coins} coins added. Charged $${price}.`);
+        }
+
+        // 3D Tilt effect
+        function initTilt() {
+            const cards = document.querySelectorAll('[data-tilt]');
+            cards.forEach(card => {
+                if (card.__tiltBound) return;
+                card.__tiltBound = true;
+
+                let rect = null;
+                const max = 10; // degrees
+
+                card.addEventListener('mouseenter', () => {
+                    rect = card.getBoundingClientRect();
+                    card.style.boxShadow = '0 28px 80px rgba(20, 184, 166, 0.14)';
+                });
+
+                card.addEventListener('mousemove', (e) => {
+                    if (!rect) rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const px = (x / rect.width) - 0.5;
+                    const py = (y / rect.height) - 0.5;
+                    const ry = px * max;
+                    const rx = -py * max;
+                    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                    card.style.boxShadow = '';
+                    rect = null;
+                });
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Close only what is open; keep scroll lock consistent.
+                const closeIfOpen = (id, closer) => {
+                    const el = document.getElementById(id);
+                    if (el && !el.classList.contains('hidden')) {
+                        try { closer(); } catch (_) {}
+                    }
+                };
+                closeIfOpen('mentor-modal', closeMentorModal);
+                closeIfOpen('buy-coins-modal', closeBuyCoinsModal);
+                closeIfOpen('success-modal', closeSuccessModal);
+                closeIfOpen('signup-modal', closeSignupModal);
+                closeIfOpen('welcome-popup', closeWelcomePopup);
+                syncScrollLock();
+            }
+        });
+
+        // Smooth scroll only for real in-page targets (avoid hijacking href="#")
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (!href || href === '#') return; // allow default / other handlers
+
+                const target = document.querySelector(href);
+                if (!target) return;
+
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+                const icon = document.getElementById('menu-icon');
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Spotlight Effect
+        const spotlight = document.getElementById('spotlight');
+        document.addEventListener('mousemove', (e) => {
+            if (!spotlight) return;
+            spotlight.style.setProperty('--x', `${e.clientX}px`);
+            spotlight.style.setProperty('--y', `${e.clientY}px`);
+        });
+
+        // Custom Cursor Logic (desktop)
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+
+        function bindCursorHoverTargets(root = document) {
+            if (!cursor) return;
+            const targets = root.querySelectorAll('a, button, [role="button"], .card-hover, [data-tilt], input, select');
+            targets.forEach(el => {
+                if (el.__cursorBound) return;
+                el.__cursorBound = true;
+                el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+            });
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (!cursor || !cursorDot) return;
+            // dot follows instantly
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            // ring follows slightly delayed
+            requestAnimationFrame(() => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        });
+
+        document.addEventListener('mousedown', () => { if (cursor) cursor.classList.add('cursor-hover'); });
+        document.addEventListener('mouseup', () => { if (cursor) cursor.classList.remove('cursor-hover'); });
+
+        bindCursorHoverTargets();
+
+        // Live Social Proof Notifications
+        const notifNames = ["Sarah L.", "Mike T.", "Jessica K.", "Ahmed B.", "Chen W.", "David P.", "Elif A.", "Mert D."];
+        const notifActions = [
+            "Booked a Python Review",
+            "Started a Trial",
+            "Joined Menthorium",
+            "Bought 500 Coins",
+            "Rated a Mentor 5 Stars",
+            "Booked a System Design Session",
+            "Scheduled an Intro Call"
+        ];
+        const notifAvatars = [
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100",
+            "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100",
+            "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100",
+            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100"
+        ];
+
+        function showNotification() {
+            const notif = document.getElementById('live-notification');
+            if (!notif) return;
+
+            const nameEl = document.getElementById('notif-name');
+            const actionEl = document.getElementById('notif-action');
+            const imgEl = document.getElementById('notif-img');
+
+            nameEl.textContent = notifNames[Math.floor(Math.random() * notifNames.length)];
+            actionEl.textContent = notifActions[Math.floor(Math.random() * notifActions.length)];
+            imgEl.src = notifAvatars[Math.floor(Math.random() * notifAvatars.length)];
+
+            notif.classList.remove('translate-y-24', 'opacity-0');
+
+            setTimeout(() => {
+                notif.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        function scheduleNextNotification() {
+            const delay = Math.floor(Math.random() * 7000) + 8000; // 8s - 15s
+            setTimeout(() => {
+                showNotification();
+                scheduleNextNotification();
+            }, delay);
+        }
+
+        // Initialize
+        AOS.init({ once: true, duration: 700, easing: 'ease-out-quart', offset: 80 });
+        renderMentorCards();
+        initTilt();
+
+        // Ensure welcome popup appears reliably (once per tab session)
+        document.addEventListener('DOMContentLoaded', () => {
+            const popup = document.getElementById('welcome-popup');
+            const seen = (() => { try { return sessionStorage.getItem('menthorium_welcome_seen') === '1'; } catch (e) { return false; } })();
+            if (popup) {
+                if (seen) popup.classList.add('hidden');
+                else {
+                    popup.classList.remove('hidden');
+                    try { sessionStorage.setItem('menthorium_welcome_seen', '1'); } catch (e) {}
+                }
+            }
+            syncScrollLock();
+        });
+
+        // Typewriter Effect (Hero)
+        const typewriterWords = ["Engineering", "Product Design", "Marketing", "Data Science", "Leadership", "UX", "AI/ML"];
+        let twIndex = 0;
+        let twPhase = 'typing';
+        let twText = '';
+        let twTimer = null;
+
+        function runTypewriter() {
+            const el = document.getElementById('typewriter-text');
+            if (!el) return;
+
+            const word = typewriterWords[twIndex];
+
+            if (twPhase === 'typing') {
+                twText = word.substring(0, twText.length + 1);
+                el.textContent = twText;
+
+                if (twText.length === word.length) {
+                    twPhase = 'pause';
+                    twTimer = setTimeout(runTypewriter, 1600);
+                } else {
+                    twTimer = setTimeout(runTypewriter, 80);
+                }
+                return;
+            }
+
+            if (twPhase === 'pause') {
+                twPhase = 'deleting';
+                twTimer = setTimeout(runTypewriter, 40);
+                return;
+            }
+
+            // deleting
+            twText = twText.substring(0, twText.length - 1);
+            el.textContent = twText;
+
+            if (twText.length === 0) {
+                twIndex = (twIndex + 1) % typewriterWords.length;
+                twPhase = 'typing';
+                twTimer = setTimeout(runTypewriter, 120);
+            } else {
+                twTimer = setTimeout(runTypewriter, 40);
+            }
+        }
+
+        // Start social proof loop after a short delay
+        setTimeout(() => {
+            showNotification();
+            scheduleNextNotification();
+        }, 5000);
+
+        // Start typewriter after DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            runTypewriter();
+        });
+    </script>
+</body>
+</html>
